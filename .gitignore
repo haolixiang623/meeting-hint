@@ -23,6 +23,7 @@ testdata/*.wav
 # Python
 __pycache__/
 *.py[cod]
+*.pyc
 *.egg-info/
 .eggs/
 dist/
@@ -34,6 +35,9 @@ venv/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Node
+node_modules/
 
 # Models (large)
 models/
@@ -49,6 +53,7 @@ DerivedData/
 macos/.build/
 *.app/
 *.dmg
+dist-macos/
 
 # IDE
 .idea/
@@ -58,4 +63,3 @@ macos/.build/
 # Logs
 *.log
 logs/
-dist-macos/

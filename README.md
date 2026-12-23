@@ -135,3 +135,7 @@ cp .env.example .env
 ## 许可证
 
 MIT。见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+
+## 铸剑行动 / 协作约定
+
+本仓库已接入铸剑行动门禁与模板。代理协作入口见 [AGENTS.md](AGENTS.md)，不可违背原则见 [docs/constitution.md](docs/constitution.md)。
