@@ -1,0 +1,29 @@
+# 复制为 ~/.config/meeting-hint/config.toml 或项目根目录 config.toml
+# 切勿把含真实密钥的配置提交到仓库。
+
+[push]
+# webhook 完整 URL（Grok Bot 自动任务 / 本地 mock 接收端）
+url = "http://127.0.0.1:8765/hook"
+# Authorization: Bearer <token>
+token = "replace-with-local-test-token"
+# 每隔多少秒把「新增」转写文字推送出去
+interval_sec = 25
+# 可选标签，方便接收方识别来源
+target = "meeting-hint-bot"
+
+[asr]
+# mock | sherpa | whisper_chunk
+backend = "mock"
+# sherpa-onnx 模型目录（仅 backend=sherpa 时需要）
+model_dir = ""
+language = "zh"
+
+[audio]
+# 采样率（与 ScreenCaptureKit / 麦克风统一后的目标）
+sample_rate = 16000
+# 测试时可用本地 wav；正式录音由 macOS 采集层提供
+test_wav = ""
+
+[ui]
+# cli | tk | macos
+frontend = "cli"

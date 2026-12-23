@@ -1,0 +1,61 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+config.toml
+config.local.toml
+*.pem
+*.key
+secrets/
+.webhook*
+
+# Audio / meeting content
+*.wav
+*.caf
+*.mp3
+*.m4a
+*.flac
+recordings/
+sessions/
+testdata/*.wav
+!testdata/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Models (large)
+models/
+*.onnx
+*.bin
+ggml-*.bin
+
+# macOS / Xcode
+.DS_Store
+DerivedData/
+*.xcuserdata/
+*.xcworkspace/xcuserdata/
+macos/.build/
+*.app/
+*.dmg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+logs/
+dist-macos/

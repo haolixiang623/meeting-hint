@@ -1,0 +1,28 @@
+Third-party attributions
+========================
+
+This project is original code for meeting-hint. The macOS dual-track capture
+approach (ScreenCaptureKit for system audio + AVAudioEngine for microphone,
+without a virtual audio cable such as BlackHole) follows the same general
+technique documented by these MIT-licensed projects. We did not vendor their
+source trees; if you reuse snippets, keep their licenses.
+
+1) MeetingRecorder — https://github.com/violasi/MeetingRecorder
+   License: MIT
+   Useful for: menu-bar UX, ScreenCaptureKit system-audio capture patterns.
+
+2) Recmeet — https://github.com/Putzeys/Recmeet
+   License: MIT
+   Useful for: dual-track (mic + system) recording UX and chunking ideas.
+
+Chinese streaming ASR may optionally use:
+
+3) sherpa-onnx — https://github.com/k2-fsa/sherpa-onnx
+   License: Apache-2.0
+   Optional dependency via extras: pip install 'meeting-hint[sherpa]'
+
+4) FunASR — https://github.com/modelscope/FunASR
+   License: MIT
+   Documented as an alternative streaming backend; not vendored here.
+
+Do NOT copy code from six-ddc/livecaption (license unclear at research time).
