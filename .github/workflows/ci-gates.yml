@@ -1,0 +1,40 @@
+# 铸剑 CI 硬门禁（meeting-hint 初始版）
+# gates: 断链 / 上下文预算 / 本体触发声明（含三工具红绿自测防假绿）
+# gitleaks: 密钥扫描。Action 固定完整 SHA（playbook 实跑钉版）。
+# semgrep 暂缓：本仓尚无代码，首个代码落地时钉版 1.189.0 接入并逐项分诊，不预先降门槛。
+name: ci-gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Gate self-tests (red/green)
+        run: |
+          python3 tools/context-budget-check.py --self-test
+          python3 tools/link-check.py --self-test
+          python3 tools/ontology-trigger-check.py --self-test
+      - name: Link check
+        run: python3 tools/link-check.py .
+      - name: Context budget
+        run: python3 tools/context-budget-check.py AGENTS.md docs/constitution.md
+      - name: Ontology trigger declarations
+        run: python3 tools/ontology-trigger-check.py --active-only tasks
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24a03b592b4c62542a54f # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
