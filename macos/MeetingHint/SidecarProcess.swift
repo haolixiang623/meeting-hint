@@ -49,6 +49,24 @@ final class SidecarProcess {
         }
     }
 
+    /// Ask the sidecar to stop gracefully: the queued "stop" command is written
+    /// first, then stdin is closed so the sidecar flushes its final push and
+    /// exits on EOF. Only if it does not exit within timeoutSeconds is it killed.
+    func finishAndTerminate(timeoutSeconds: Double = 5.0) {
+        queue.async {
+            try? self.stdinPipe.fileHandleForWriting.close()
+        }
+        let deadline = Date().addingTimeInterval(timeoutSeconds)
+        while process.isRunning && Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+        stdoutPipe.fileHandleForReading.readabilityHandler = nil
+        if process.isRunning {
+            NSLog("[SidecarProcess] sidecar did not exit in \(timeoutSeconds)s; terminating")
+            process.terminate()
+        }
+    }
+
     func terminate() {
         stdoutPipe.fileHandleForReading.readabilityHandler = nil
         if process.isRunning {

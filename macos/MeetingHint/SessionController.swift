@@ -74,8 +74,10 @@ final class SessionController {
         Task {
             await capture.stop()
             sidecar?.sendCommand(["cmd": "stop"])
-            sidecar?.terminate()
+            // Wait for the final push instead of killing the sidecar immediately.
+            let sc = sidecar
             sidecar = nil
+            await Task.detached { sc?.finishAndTerminate() }.value
             setState(.stopped)
         }
     }
